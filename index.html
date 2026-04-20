@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page {
+      display: none;
+      padding: 50px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff4d88;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e6005c;
+    }
+
+    img {
+      max-width: 80%;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <h1>Hey Birthday Boy 🎂</h1>
+  <p>I made something for you... ready?</p>
+  <button onclick="nextPage(2)">Start 💌</button>
+</div>
+
+
+
+<!-- Page 2 - Balloon Game -->
+
+<div class="page" id="page2">
+  <h1>Pop the Balloons 🎈</h1>
+ <p>Each one has something I love about you 💖</p>
+
+  <div id="balloon-container"></div>
+
+  <button id="nextBtn" style="display:none;" onclick="nextPage(3)">
+    Continue →
+  </button>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+        #balloon-container {
+  margin-top: 30px;
+}
+
+.balloon {
+  display: inline-block;
+  width: 80px;
+  height: 100px;
+  margin: 10px;
+  background-color: #ff4d88;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+}
+
+.balloon:after {
+  content: '';
+  width: 2px;
+  height: 40px;
+  background: #555;
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+}
+
+.popped {
+  background-color: #ccc;
+}
+</style>
+
+
+         <script>
+  function nextPage(pageNumber) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + pageNumber).classList.add('active');
+  }
+
+  const qualities = [
+    "You make me laugh even when I don’t want to 😄",
+    "You care more than you show ❤️",
+    "You’re my comfort person 🫶",
+    "You’re annoyingly cute sometimes 😌",
+    "You make normal days special ✨"
+  ];
+
+  let poppedCount = 0;
+  const container = document.getElementById("balloon-container");
+
+  qualities.forEach((text) => {
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+
+    balloon.onclick = () => {
+      if (!balloon.classList.contains("popped")) {
+        balloon.classList.add("popped");
+        balloon.innerText = "💥";
+        alert(text);
+
+        poppedCount++;
+
+       if (poppedCount === qualities.length) {
+  document.getElementById("nextBtn").style.display = "inline-block";
+
+  // 🎉 Confetti burst
+  confetti({
+    particleCount: 150,
+    spread: 100,
+    origin: { y: 0.6 }
+  });
+        }
+      }
+    };
+
+    container.appendChild(balloon);
+  });
+</script>
+
+</body>
+  <p>Each one has something I love about you 💖</p>
+
+  <div id="balloon-container"></div>
+
+  <button id="nextBtn" style="display:none;" onclick="nextPage(3)">
+    Continue →
+  </button>
+</div>
+
+<!-- Page 3 - Choose Your Answer Game -->
+<div class="page" id="page3">
+  <h1>Quick Game 💭</h1>
+
+  <div id="quiz">
+
+    <!-- Question 1 -->
+    <div class="question" id="q1">
+      <p>1. What are you to me? 😌</p>
+      <button onclick="answer(this, true, 1)">My favorite person ❤️</button>
+      <button onclick="answer(this, false, 1)">Just someone I know</button>
+      <button onclick="answer(this, false, 1)">A stranger 😄</button>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question" id="q2" style="display:none;">
+      <p>2. How do you make me feel? 💭</p>
+      <button onclick="answer(this, true, 2)">Happy & safe ❤️</button>
+      <button onclick="answer(this, false, 2)">Confused 😌</button>
+      <button onclick="answer(this, false, 2)">Bored 😄</button>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question" id="q3" style="display:none;">
+      <p>3. What do I secretly think about you? 🫣</p>
+      <button onclick="answer(this, true, 3)">That I care about you a lot ❤️</button>
+      <button onclick="answer(this, false, 3)">Nothing 😌</button>
+      <button onclick="answer(this, false, 3)">You’re annoying 😄</button>
+    </div>
+
+  </div>
+
+  <p id="resultText" style="margin-top:20px; font-weight:bold;"></p>
+
+  <button id="toFinalBtn" style="display:none;" onclick="nextPage(4)">
+    See final message →
+  </button>
+
+<script>
+
+  let score = 0;
+
+function answer(btn, correct, qNum) {
+  const result = document.getElementById("resultText");
+
+  // lock buttons for this question
+  const currentQ = document.querySelector("#q" + qNum);
+  currentQ.querySelectorAll("button").forEach(b => {
+    b.disabled = true;
+    b.style.opacity = "0.6";
+  });
+
+  if (correct) {
+    score++;
+    result.innerHTML = "Correct ❤️";
+  } else {
+    result.innerHTML = "Hmm… not quite 😌";
+  }
+
+  // move to next question
+  setTimeout(() => {
+    document.getElementById("q" + qNum).style.display = "none";
+
+    if (qNum < 3) {
+      document.getElementById("q" + (qNum + 1)).style.display = "block";
+      result.innerHTML = "";
+    } else {
+      showFinalResult();
+    }
+  }, 800);
+}
+
+function showFinalResult() {
+  const result = document.getElementById("resultText");
+  const nextBtn = document.getElementById("toFinalBtn");
+
+  if (score === 3) {
+    result.innerHTML = "Perfect ❤️ You know me too well.";
+  } else if (score === 2) {
+    result.innerHTML = "Almost there 😌 I’ll let it slide.";
+  } else {
+    result.innerHTML = "Hmm… we need to talk 😂";
+  }
+
+  nextBtn.style.display = "inline-block";
+}
+</script>
+       
+</div>
+
+
+
+
+
+
+<!-- Final Page -->
+<div class="page" id="page4">
+  <h1>Happy Birthday ❤️</h1>
+  <p>
+Happy 18th birthday, love ❤️
+<br>
+We’ve been together for 3.8 years, and it’s honestly crazy how much life we’ve already shared at such a young age. You’ve been part of my teenage years in a way I can’t even properly put into words. From the beginning until now, you’ve seen me grow, and I’ve seen you grow too—and I love the person you are becoming more with each passing year.
+<br>
+Turning 18 is a big moment. It’s the start of adulthood, new responsibilities, new dreams, and a lot of change. But if there’s one thing I know, it’s that you’ll handle it in your own way—with that same strength, humor, and heart that made me fall for you in the first place.
+<br>
+I don’t just love you for the good days. I love the comfort you bring even on ordinary days, the way you understand me without too many words, and how we’ve somehow stayed each other’s constant for so long.
+<br>
+I hope this year gives you clarity about what you want, courage to chase it, and happiness that actually feels real—not temporary. And I hope we keep growing, individually and together, without losing what makes us “us.”
+<br>
+Happy birthday again. I’m really grateful that out of everything in life, I got you. I loveee youuu sooo muchhh!!!!!!! ❤️
+  </p>
+</div>
+
+<script>
+  function nextPage(pageNumber) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + pageNumber).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
